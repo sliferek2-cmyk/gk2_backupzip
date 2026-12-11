@@ -1,0 +1,14 @@
+# Backup output and private game data
+*.zip
+*.partial
+*.dll
+*.exe
+*.dat
+*.info
+*.log
+*.assets
+*.bundle
+Game/
+Saves/
+GK2_Backups/
+.env
