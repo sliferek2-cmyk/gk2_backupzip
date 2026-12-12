@@ -4,13 +4,23 @@ Samodzielny skrypt pełnego backupu Graveyard Keeper 2 przed aktualizacją GOG, 
 
 ## Uruchomienie
 
-1. Pobierz `Backup_GK2_ZIP.cmd` i umieść na pulpicie.
-2. W razie potrzeby otwórz plik w Notatniku i zmień zmienne `$game`, `$backups` oraz `$version` w sekcji PowerShell.
+1. W katalogu gry, obok `GraveyardKeeper2.exe`, utwórz folder `mody`.
+2. Pobierz [ZIP z repozytorium](https://github.com/sliferek2-cmyk/gk2_backupzip/archive/refs/heads/main.zip) i wypakuj cały folder do `mody`.
 3. Zamknij grę i GOG Galaxy (także w zasobniku systemowym).
-4. Uruchom plik CMD dwuklikiem i potwierdź rozpoczęcie.
+4. Uruchom `Backup_GK2_ZIP.cmd` dwuklikiem i potwierdź rozpoczęcie. Skrypt rozpozna katalog gry z własnego położenia, bez wyszukiwania bibliotek Steam i bez okna wyboru folderu.
 5. Dopiero po komunikacie sukcesu uruchom aktualizację gry.
 
-Domyślna instalacja: `D:\GOG Games\Graveyard Keeper 2`. Zapisy: `%USERPROFILE%\AppData\LocalLow\Lazy Bear Games\Graveyard Keeper 2`. Katalog backupów: `D:\GK2_Backups`.
+```text
+Graveyard Keeper 2/
+├── GraveyardKeeper2.exe
+└── mody/
+    └── gk2_backupzip-main/
+        └── Backup_GK2_ZIP.cmd
+```
+
+Przy aktualizacji narzędzia wypakuj nowy ZIP do `mody` i uruchom nowy skrypt. Możesz także zachować plik CMD na pulpicie; wówczas skrypt użyje ścieżki `$game` ustawionej ręcznie. W razie potrzeby zmień w Notatniku `$backups` i `$version`. Katalog archiwów musi pozostać poza grą i folderem zapisów. Backup ZIP nie jest modem BepInEx — nie instaluje DLL.
+
+Ścieżka awaryjna poza katalogiem gry: `D:\GOG Games\Graveyard Keeper 2`. Zapisy: `%USERPROFILE%\AppData\LocalLow\Lazy Bear Games\Graveyard Keeper 2`. Katalog backupów: `D:\GK2_Backups`.
 
 ## Działanie
 

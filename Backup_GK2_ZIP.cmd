@@ -12,7 +12,19 @@ pause
 exit /b %GK2_RESULT%
 # GK2_POWERSHELL
 $ErrorActionPreference = 'Stop'
+# Find the game above this script, including game\mody\gk2_backupzip-main.
+# Keep the old manually configurable location as a fallback for desktop use.
 $game = 'D:\GOG Games\Graveyard Keeper 2'
+$folder = (Get-Item -LiteralPath $env:GK2_SCRIPT -ErrorAction Stop).Directory
+while ($null -ne $folder) {
+    $candidate = $folder.FullName
+    if ((Test-Path -LiteralPath (Join-Path $candidate 'GraveyardKeeper2.exe') -PathType Leaf) -and
+        (Test-Path -LiteralPath (Join-Path $candidate 'GraveyardKeeper2_Data\Managed\Assembly-CSharp.dll') -PathType Leaf)) {
+        $game = $candidate
+        break
+    }
+    $folder = $folder.Parent
+}
 $saves = Join-Path $env:USERPROFILE 'AppData\LocalLow\Lazy Bear Games\Graveyard Keeper 2'
 $backups = 'D:\GK2_Backups'
 $version = '1.013.6' # Manual label: change when backing up a different version.
@@ -53,6 +65,17 @@ try {
     if (-not (Test-Path -LiteralPath $saves -PathType Container)) {
         throw "Nie znaleziono folderu zapisow: $saves"
     }
+    # Do not place the output archive inside the source game or save tree.
+    $backupFull = [IO.Path]::GetFullPath($backups).TrimEnd([char[]]@('\','/'))
+    foreach ($sourceRoot in @($game, $saves)) {
+        $sourceFull = [IO.Path]::GetFullPath($sourceRoot).TrimEnd([char[]]@('\','/'))
+        if ($backupFull.Equals($sourceFull, [StringComparison]::OrdinalIgnoreCase) -or
+            $backupFull.StartsWith(($sourceFull + '\'), [StringComparison]::OrdinalIgnoreCase)) {
+            throw 'Katalog backupow musi znajdowac sie poza katalogiem gry i zapisow.'
+        }
+    }
+    Write-Host "Katalog gry: $game"
+    Write-Host "Katalog kopii: $backups"
     Add-Type -AssemblyName System.IO.Compression
     Add-Type -AssemblyName System.IO.Compression.FileSystem
     [void][IO.Directory]::CreateDirectory($backups)
